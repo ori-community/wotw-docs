@@ -408,6 +408,80 @@ Return the acorn to the Moki.
 
 ## Family Reunion
 
+- Vanilla name: `questUberStateGroup.familyReunionQuest`
+- Identifier: `14019|27804`
+
+### Steps {#family-reunion-steps}
+
+#### `🠖 1` {#family-reunion-step-1}
+
+##### Alias
+
+`Glades.FamilyReunion.Started`
+
+##### Prerequisites
+
+- Talk to the father Moki in Glades
+
+##### Notes
+
+Talking to the father Moki also unlocks the "Dwelling Repairs" project in Grom's shop.
+
+#### `🠖 2` {#family-reunion-step-2}
+
+##### Alias
+
+`Glades.FamilyReunion.Key`
+
+##### Quest Objective
+
+Talk to Grom about building a home.
+
+##### Prerequisites
+
+- Build the first huts in Glades: `Glades.Buildings.DwellingRepairs` / `gladesProjects.dwellingRepairs`
+
+#### `🠖 3` {#family-reunion-step-3}
+
+##### Alias
+
+`Woods.FamilyReunion.DollCollected`
+
+##### Quest Objective
+
+Find the Moki family near the Silent Woods.
+
+##### Prerequisites
+
+- Pick up the Doll inside the Silent Woods hut: `Woods.FamilyReunion.Doll` / `questUberStateGroup.familyReunionItemCollected`
+
+##### Notes
+
+The Voice of the Forest has a small dialog when entering the hut for the first time: `_petrifiedForestGroup.wispCutscenePlayed`
+
+If the state `modifications.canOpenMokiFatherHutStateActive` is true, there is a rando-specific state that controls whether the Silent Woods hut can be opened from the outside: `Woods.MokiHut.CanOpen` / `modifications.canOpenMokiFatherHut`. Otherwise, the vanilla behavior is to always allow opening it after receiving `Glades.FamilyReunion.Key`. The door itself is controlled by `Woods.MokiHut.Open` / `_petrifiedForestGroup.hutDoorUnlocked`
+
+There is a fix implemented in the `seed_core.wotws` snippet for compatibility with the entrance randomizer. Without this fix, players would be able to obtain `Woods.FamilyReunion.Doll` before starting the quest, skipping previous steps. This is undesireable because it would lock players out of the pickup associated to `Glades.FamilyReunion.Key`.
+
+#### `🠖 4` {#family-reunion-step-4}
+
+##### Alias
+
+`Woods.FamilyReunion.Completed`
+
+##### Quest Objective
+
+Return to the Moki father with the bad news.
+
+##### Prerequisites
+
+- Previous step: `Woods.FamilyReunion.DollCollected` / `questUberStateGroup.familyReunionQuest == 3`
+- Talk to the father Moki in Glades
+
+##### Notes
+
+As part of the completion dialogue, the father Moki also leaves towards the Silent Woods hut: `Glades.FatherMokiGone` / `hubUberstateGroup.fatherMokiGone`
+
 ## The Tree Keeper
 
 ## Kwolok's Wisdom

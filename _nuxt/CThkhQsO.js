@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{At as e,tn as t,yn as n}from"#entry";var r=t({__name:`index`,async setup(t){let r,i;return[r,i]=n(()=>e(`/docs/seedlang`,{replace:!0})),await r,i(),(e,t)=>null}});export{r as default};

@@ -1,0 +1,1 @@
+import{Dt as e,Et as t,bn as n,pn as r,un as i}from"#entry";var a={__name:`ProseA`,props:{href:{type:String,default:``},target:{type:String,default:void 0,required:!1}},setup(a){let o=a;return(a,s)=>(i(),e(t,{href:o.href,target:o.target},{default:n(()=>[r(a.$slots,`default`)]),_:3},8,[`href`,`target`]))}};export{a as default};

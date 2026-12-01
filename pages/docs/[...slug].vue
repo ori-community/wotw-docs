@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { mdiTableOfContents } from '@mdi/js'
 
-  const page = useCurrentContent()
+  const page = await useCurrentContent()
 
   const showNavigation = ref(true)
 </script>
@@ -18,7 +18,7 @@
   <v-main>
     <v-container>
       <article v-if="page">
-        <ContentRenderer :key="page._id" :value="page">
+        <ContentRenderer :key="page.id" :value="page">
           <template #empty />
         </ContentRenderer>
       </article>

@@ -1,12 +1,4 @@
-export default function () {
+export default async function () {
   const { path } = useRoute()
-  const { data, error } = useAsyncData(`content-${path}`, () => queryContent(path).findOne(), {
-    deep: false,
-  })
-
-  watchEffect(() => {
-    if (error.value) throw error.value
-  })
-
-  return data
+  return await queryCollection('content').path(path).first()
 }

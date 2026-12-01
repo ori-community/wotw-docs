@@ -3,8 +3,14 @@ import seedLanguage from './grammars/seed'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  compatibilityDate: '2026-12-01',
   build: {
     transpile: ['vuetify'],
+  },
+  router: {
+    options: {
+      scrollBehaviorType: 'smooth',
+    },
   },
   nitro: {
     prerender: {
@@ -31,15 +37,17 @@ export default defineNuxtConfig({
     },
   },
   content: {
-    markdown: {
-      toc: {
-        searchDepth: 1,
-      },
-      remarkPlugins: {
-        'remark-orimoji': {},
-        'remark-heading-id': {},
+    build: {
+      markdown: {
+        toc: {
+          searchDepth: 1,
+        },
+        remarkPlugins: {
+          'remark-orimoji': {},
+          'remark-heading-id': {},
+        },
+        highlight: { langs: [seedLanguage], theme: 'dark-plus' },
       },
     },
-    highlight: { langs: [seedLanguage], theme: 'dark-plus' },
   },
 })

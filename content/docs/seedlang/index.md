@@ -228,25 +228,16 @@ on spawn skill(Sword)
 
 Client Triggers are special triggers for specific tasks. These are all of them:
 
-- `spawn` - Trigger when starting a new file,
-- `reload` - Trigger when starting a new file or loading the seed into an active file,
-- `respawn` - Trigger when respawning after death, void etc.,
-- `binding1` - Trigger on keybind,
-- `binding2` - Trigger on keybind,
-- `binding3` - Trigger on keybind,
-- `binding4` - Trigger on keybind,
-- `binding5` - Trigger on keybind,
-- `teleport` - Trigger on Teleport,
-- `progress_message` - Trigger on the Show Progress keybind,
-- `tick` - Trigger every frame,
-- `inkwater_trial_text_request` - Trigger when the Inkwater trial reward text should be updated,
-- `hollow_trial_text_request` - Trigger when the Hollow trial reward text should be updated,
-- `wellspring_trial_text_request` - Trigger when the Wellspring trial reward text should be updated,
-- `woods_trial_text_request` - Trigger when the Woods trial reward text should be updated,
-- `reach_trial_text_request` - Trigger when the Reach trial reward text should be updated,
-- `depths_trial_text_request` - Trigger when the Depths trial reward text should be updated,
-- `luma_trial_text_request` - Trigger when the Luma trial reward text should be updated,
-- `wastes_trial_text_request` - Trigger when the Wastes trial reward text should be updated,
+- `spawn` - Trigger when starting a new file
+- `reload` - Trigger when starting a new file or loading the seed into an active file
+- `respawn` - Trigger when respawning after death, void etc.
+- `binding1` - Trigger on keybind
+- `binding2` - Trigger on keybind
+- `binding3` - Trigger on keybind
+- `binding4` - Trigger on keybind
+- `binding5` - Trigger on keybind
+- `progress_message` - Trigger on the Show Progress keybind
+- `tick` - Trigger every frame
 
 ### Wheel Triggers
 

@@ -950,7 +950,7 @@ on binding1 free_message("<3", "Forever with you!")
 on binding1 {
     free_message_uninitialized("<3")
     set_message_text("<3", "Forever with you!")
-    free_message_show("<3", true, true)
+    show_free_message("<3", true, true)
 }
 ```
 
@@ -973,14 +973,14 @@ free_message_uninitialized(id: String)
 ```wotws
 on spawn {
     free_message_uninitialized("mouse_pos")
-    free_message_show("mouse_pos", false, false) // No fade or sound effect
+    show_free_message("mouse_pos", false, false) // No fade or sound effect
 }
 on tick set_message_text("mouse_pos", player.mouseWorldPositionX + ", " + player.mouseWorldPositionY)
 ```
 
 ##### Notes
 
-Same as [free_message](#free_message), but starting empty and hidden. This means nothing will be visible until you use at least [set_message_text](#set_message_text) and [free_message_show](#free_message_show)
+Same as [free_message](#free_message), but starting empty and hidden. This means nothing will be visible until you use at least [set_message_text](#set_message_text) and [show_free_message](#show_free_message)
 
 #### destroy_message
 
@@ -1140,25 +1140,25 @@ Defaults to `Relative`.
 
 See [Coordinate Systems](#coordinate-systems) for possible values.
 
-#### free_message_show
+#### show_free_message
 
 ```wotws
-free_message_show(id: String, fade: Boolean, sound: Boolean)
+show_free_message(id: String, fade: Boolean, sound: Boolean)
 ```
 
 ##### Notes
 
-Shows a free message created with [free_message_uninitialized](#free_message_uninitialized) or previously hidden with [free_message_hide](#free_message_hide).
+Shows a free message created with [free_message_uninitialized](#free_message_uninitialized) or previously hidden with [hide_free_message](#hide_free_message).
 
-#### free_message_hide
+#### hide_free_message
 
 ```wotws
-free_message_hide(id: String, fade: Boolean)
+hide_free_message(id: String, fade: Boolean)
 ```
 
 ##### Notes
 
-Hides a free message. It can later be shown again with [free_message_show](#free_message_show).
+Hides a free message. It can later be shown again with [show_free_message](#show_free_message).
 
 ### Common Item Texts
 
@@ -1716,10 +1716,10 @@ reset_all_wheels()
 
 You can create teleporter icons anywhere on the map that the player can warp to.
 
-#### create_warp_icon
+#### warp_icon
 
 ```wotws
-create_warp_icon(id: String, x: Float, y: Float)
+warp_icon(id: String, x: Float, y: Float)
 ```
 
 ##### Notes
@@ -1831,7 +1831,7 @@ warp(x: Float, y: Float)
 
 Forcefully warps Ori to `x, y` using the normal warp animation.
 
-See [create_warp_icon](#create_warp_icon) to create a permanent icon on the map instead or [instant_warp](#instant_warp) to skip the animation.
+See [warp_icon](#warp_icon) to create a permanent icon on the map instead or [instant_warp](#instant_warp) to skip the animation.
 
 #### instant_warp
 
@@ -1843,7 +1843,7 @@ instant_warp(x: Float, y: Float)
 
 Forcefully warps Ori to `x, y` without any animation. Note that this increases the risk of falling out of bounds at the destination since the warp animation is also responsible for preloading.
 
-See [create_warp_icon](#create_warp_icon) to create a permanent icon on the map instead or [warp](#warp) to warp more safely with an animation.
+See [warp_icon](#warp_icon) to create a permanent icon on the map instead or [warp](#warp) to warp more safely with an animation.
 
 #### equip
 
@@ -1913,10 +1913,10 @@ set_trial_hint(uber_identifier: UberIdentifier, text: String)
 
 Sets the text displayed above an activated trial start pedestal.
 
-#### create_stats_entry
+#### stats_entry
 
 ```wotws
-create_stats_entry(icon: MapIcon, label: String)
+stats_entry(icon: MapIcon, label: String)
 ```
 
 ##### Notes

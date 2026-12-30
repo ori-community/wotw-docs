@@ -69,7 +69,7 @@ An example workflow could be:
 4. Reload Seed in-game (default bind: F5)
 5. Repeat 3. and 4.
 
-Keep in mind that `on spawn` will not trigger if you Reload Seed on an already started savefile. If you want to add new `on spawn` triggers without starting a new savefile, you can add a temporary `on reload` which will trigger from Reload Seed.
+Keep in mind that `on spawn` will not trigger if you Reload Seed on an already started savefile. If you want to add new `on spawn` events without starting a new savefile, you can add a temporary `on reload` which will trigger from Reload Seed.
 
 Important note: `seed_core` is a snippet that sets up many randomizer essentials such as enabling fast travel. It's always included in generated seeds, but in your plando you need to explicitly `!include("seed_core")`. You should almost always do this!
 
@@ -153,9 +153,15 @@ You can also find UberStates using the Pathfinder Helper, which comes installed 
 
 Some useful groups to know in general are `player` (life, energy, mouse position, ...), `modifications` (rando modifications to vanilla behaviours) and `rng` (random number generator).
 
-## Triggers
+## Event Bindings
 
-`on <trigger> <action>`
+`on <event> <action>`
+
+Events represent something happening inside the game, such as a pickup being collected or the player selecting an item in the rando wheel.
+
+Actions declare what the randomizer should do in reaction, such as give a skill or show a message.
+
+Event Bindings assign Actions to Events.
 
 ##### Example
 
@@ -166,13 +172,13 @@ on Marsh.Spawn.FirstSL spirit_light(50)
 
 ##### Notes
 
-There are different types of triggers:
+There are different types of events:
 
 - [UberState Conditions](#uberstate-conditions)
-- [UberState Bindings](#uberstate-bindings)
-- [Client Triggers](#client-triggers)
-- [Wheel Triggers](#wheel-triggers)
-- [Shape Triggers](#shape-triggers)
+- [UberState Change Events](#uberstate-change-events)
+- [Game Events](#game-events)
+- [Wheel Events](#wheel-events)
+- [Shape Events](#shape-events)
 
 ### UberState Conditions
 
@@ -192,13 +198,13 @@ on player.spiritLight > 4000 item_message("You're rich!")
 
 ##### Notes
 
-UberState Conditions fire when their value changes from `false` to `true`.
+UberState Conditions trigger when their value changes from `false` to `true`.
 
 For example, `on player.spiritLight > 4000` will trigger when the spirit light changes from 4000 to 4100, but it won't trigger again if it then changes from 4100 to 4150. If the player loses spirit light, dropping to 4000 or less and then goes above 4000 a second time, it will trigger again. `on Marsh.Spawn.FirstSL || Marsh.Spawn.LeftLF` will trigger when the player collects the first of these two pickups, but not again when they collect the other. `on Marsh.Spawn.FirstSL && Marsh.Spawn.LeftLF` will only trigger once the player collected both pickups.
 
-Only UberStates are supported in these conditions. For example, you cannot use `on is_in_rectangle(0, 0, 10000, 10000)` (In this case, use a [Shape Trigger](#shape-triggers) instead).
+Only UberStates are supported in these conditions. For example, you cannot use `on is_in_rectangle(0, 0, 10000, 10000)` (In this case, use a [Shape Event](#shape-events) instead).
 
-### UberState Bindings
+### UberState Change Events
 
 `on change <uber_state> <action>`
 
@@ -211,35 +217,35 @@ on change player.gorlekOre item_message("I love ore and now I have " + player.go
 
 ##### Notes
 
-UberState Bindings fire whenever the UberState changes to a different value.
+UberState Bindings trigger whenever the UberState changes to a different value.
 
-### Client Triggers
+### Game Events
 
-`on <client_trigger> <action>`
+`on <game_event> <action>`
 
 ##### Example
 
 ```wotws
-// This is what the Spawn With Sword snippet does.
+// This is part of what the Spawn With Sword snippet does.
 on spawn skill(Sword)
 ```
 
 ##### Notes
 
-Client Triggers are special triggers for specific tasks. These are all of them:
+Game Events trigger at specific moments in a savefiles lifecycle. These are all of them:
 
 - `spawn` - Trigger when starting a new file
 - `reload` - Trigger when starting a new file or loading the seed into an active file
 - `respawn` - Trigger when respawning after death, void etc.
+- `tick` - Trigger every frame
 - `binding1` - Trigger on keybind
 - `binding2` - Trigger on keybind
 - `binding3` - Trigger on keybind
 - `binding4` - Trigger on keybind
 - `binding5` - Trigger on keybind
 - `progress_message` - Trigger on the Show Progress keybind
-- `tick` - Trigger every frame
 
-### Wheel Triggers
+### Wheel Events
 
 ```wotws
 on wheel <wheel_id> <wheel_item_position> <action>
@@ -257,11 +263,11 @@ on wheel "root" Top priority_message("Echo")
 
 ##### Notes
 
-Wheel Triggers fire when the player uses on of their ability binds while hovering an item in the rando wheel. In combination with the [Wheel Functions](#wheels) this allows you to create custom interactive menues inside the rando wheel.
+Wheel Events trigger when the player uses on of their ability binds while hovering an item in the rando wheel. In combination with the [Wheel Functions](#wheels) this allows you to create custom interactive menues inside the rando wheel.
 
-`on wheel ...` will trigger regardless of which ability bind was pressed. You can use the more granular `on wheel_ability*` triggers if you want to perform different actions depending on which bind is pressed.
+`on wheel ...` will trigger regardless of which ability bind was pressed. You can use the more granular `on wheel_ability*` events if you want to perform different actions depending on which bind is pressed.
 
-### Shape Triggers
+### Shape Events
 
 ```wotws
 on enter_shape <id> <action>
@@ -277,7 +283,7 @@ on leave_shape "spawn" item_message("Don't leave!")
 
 ##### Notes
 
-Shape Triggers fire when the player enters or leaves a shape previously created with the [Shape Functions](#shapes).
+Shape Events trigger when the player enters or leaves a shape previously created with the [Shape Functions](#shapes).
 
 ## Actions
 
@@ -1394,7 +1400,7 @@ on spawn store_without_triggers(Marsh.Spawn.FirstSL, true) // This will make the
 
 ##### Notes
 
-Identical to [store](#store), but prevents any [Triggers](#triggers) from happening as a direct consequence of this UberState change. The expected type of the value depends on the type of the UberState.
+Identical to [store](#store), but prevents any [Events](#events) from triggering as a direct consequence of this UberState change. The expected type of the value depends on the type of the UberState.
 
 #### store_defaults
 
@@ -1404,7 +1410,7 @@ store_defaults()
 
 ##### Notes
 
-Sets all UberStates to the value they have by default after starting a new file on an empty seed. You may want to `fire_client_trigger(spawn)` afterwards to restore the state after spawning.
+Sets all UberStates to the value they have by default after starting a new file on an empty seed. You may want to `trigger_game_event(spawn)` afterwards to restore the state after spawning.
 
 #### store_defaults_exclude
 
@@ -1554,7 +1560,7 @@ rectangle_shape(id: String, x1: Float, y1: Float, x2: Float, y2: Float)
 
 ##### Notes
 
-Creates a new shape defined by points `x1, y1` and `x2, y2`. This won't have an effect on its own, but you can reference the `id` using [Shape Triggers](#shape-triggers).
+Creates a new shape defined by points `x1, y1` and `x2, y2`. This won't have an effect on its own, but you can reference the `id` using [Shape Events](#shape-events).
 
 #### circle_shape
 
@@ -1564,7 +1570,7 @@ circle_shape(id: String, x: Float, y: Float, r: Float)
 
 ##### Notes
 
-Creates a new shape around `x, y` with radius `r`. This won't have an effect on its own, but you can reference the `id` using [Shape Triggers](#shape-triggers).
+Creates a new shape around `x, y` with radius `r`. This won't have an effect on its own, but you can reference the `id` using [Shape Events](#shape-events).
 
 #### destroy_shape
 
@@ -1576,7 +1582,7 @@ destroy_shape(id: String)
 
 Destroys the shape `id`.
 
-Note that this will not fire any `on leave_shape` triggers, so if any cleanup is required in case the player is currently inside, you have to do it yourself.
+Note that this will not trigger any `on leave_shape` events, so if any cleanup is required in case the player is currently inside, you have to do it yourself.
 
 #### is_in_shape
 
@@ -1865,17 +1871,17 @@ unequip(equipment: Equipment)
 
 See [Equipment](#equipment) for possible values.
 
-#### fire_client_trigger
+#### trigger_game_event
 
 ```wotws
-fire_client_trigger(client_trigger: ClientTrigger)
+trigger_game_event(game_event: GameEvent)
 ```
 
 ##### Notes
 
-Triggers everything that's `on <client_trigger>`.
+Triggers everything that's `on <game_event>`.
 
-See [Client Triggers](#client-triggers) for a list of possible values.
+See [Game Events](#game-events) for a list of possible values.
 
 #### trigger_keybind
 
@@ -1990,7 +1996,7 @@ Passing arguments to custom functions is not currently supported. Use [variables
 
 ## Commands
 
-Where triggers and actions are instructions for the randomizer, commands are instructions for the compiler and seed generator. They provide features such as code splitting, adding settings to your snippet or customizing random placements.
+Where event bindings are instructions for the randomizer, commands are instructions for the compiler and seed generator. They provide features such as code splitting, adding settings to your snippet or customizing random placements.
 
 ### Including Files
 
@@ -2675,7 +2681,7 @@ See [Areas](#areas) for possible values.
 #### item_on
 
 ```wotws
-!item_on(<identifier>, <trigger>)
+!item_on(<identifier>, <event>)
 ```
 
 ##### Example

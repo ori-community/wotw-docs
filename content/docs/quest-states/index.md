@@ -907,3 +907,41 @@ In vanilla this step can be reached by purchasing everything in Grom's shop, reg
 The vanilla implementation checks that **all** of the Grom shop slots are purchased `hubUberstateGroup.builderProject* == 3`.
 
 ## Regrowing the Glades
+
+- Vanilla name: `questUberStateGroup.regrowGladesQuest`
+- Identifier: `14019|26394`
+
+### Steps {#regrowing-the-glades-steps}
+
+#### `🠖 1` {#regrowing-the-glades-step-1}
+
+##### Notes
+
+In vanilla this step can be reached by purchasing anything in Tuley's shop, regardless of its contents.
+
+The vanilla implementation checks that **any** of the Tuley shop slots has been purchased `hubUberstateGroup.gardenerProject* == 3`.
+
+#### `🠖 2` {#regrowing-the-glades-step-2}
+
+##### Alias
+
+`Glades.RegrowGlades.Completed`
+
+##### Quest Objective
+
+Help Tuley regrow the flora of the Wellspring Glades.
+
+##### Prerequisites
+
+- Build the project `Glades.Plants.Lightcatchers` / `gladesProjects.lightcatchersPlanted == 1`
+- Build the project `Glades.Plants.SelaFlowers` / `gladesProjects.selaFlowersPlanted == 1`
+- Build the project `Glades.Plants.BlueMoon` / `gladesProjects.blueMoonPlanted == 1`
+- Build the project `Glades.Plants.StickyGrass` / `gladesProjects.stickyGrassPlanted == 1`
+- Build the project `Glades.Plants.SpringPlants` / `gladesProjects.springPlantsPlanted == 1`
+- Build the project `Glades.Plants.LastTree` / `gladesProjects.lastTreePlanted == 1`
+
+##### Notes
+
+In vanilla this step can be reached by purchasing everything in Tuley's shop, regardless of its contents. Rando checks that the plants have been grown instead, and ignores the shop state.
+
+The vanilla implementation checks that **all** of the Tuley shop slots are purchased `hubUberstateGroup.gardenerProject* == 3`.

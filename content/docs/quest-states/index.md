@@ -361,6 +361,49 @@ Return the artifact to Tokk.
 
 ## The Lost Compass
 
+- Vanilla name: `questUberStateGroup.lostCompassQuest`
+- Identifier: `14019|20667`
+
+### Steps {#the-lost-compass-steps}
+
+#### `🠖 1` {#the-lost-compass-step-1}
+
+##### Prerequisites
+
+- Talk to Tokk outside the 2nd Wellspring door
+
+#### `🠖 2` {#the-lost-compass-step-2}
+
+##### Quest Objective
+
+Find Tokk's compass.
+
+##### Prerequisites
+
+- Obtain the Compass Needle: `Wellspring.LostCompass.Needle` / `wellspringGroupDescriptor.questItemCompass`
+
+##### Notes
+
+Obtaining `Wellspring.LostCompass.Needle` also moves Tokk to the final quest location.
+
+#### `🠖 3` {#the-lost-compass-step-3}
+
+##### Alias
+
+`Wellspring.LostCompass.Completed`
+
+##### Quest Objective
+
+Return the iron needle to Tokk.
+
+##### Prerequisites
+
+- Previous step: `wellspringGroupDescriptor.questItemCompass == 2`
+
+##### Notes
+
+(Snippet only) If the quest has been progressed to step 2 but `Wellspring.LostCompass.Needle` is removed, players can still complete the quest outside the 2nd Wellspring door. Similarly, if `Wellspring.LostCompass.Needle` is in the player's possession but the quest is still at step 0 or 1, players are softlocked out of the quest reward.
+
 ## Into the Darkness
 
 - Vanilla name: `questUberStateGroup.darkCaveQuest`

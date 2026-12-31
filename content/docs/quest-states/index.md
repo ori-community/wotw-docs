@@ -580,6 +580,81 @@ Completing the quest also sets `hubUberstateGroup.gardenerProjectTree = 1`, whic
 
 ## Kwolok's Wisdom
 
+- Vanilla name: `questUberStateGroup.kwoloksWisdomQuest`
+- Identifier: `14019|50597`
+
+### Steps {#kwoloks-wisdom-steps}
+
+#### `🠖 1` {#kwoloks-wisdom-step-1}
+
+##### Alias
+
+`EastPools.KwoloksWisdom.Started`
+
+##### Prerequisites
+
+- Talk to the moki at Luma Pools entrance
+
+#### `🠖 2` {#kwoloks-wisdom-step-2}
+
+##### Alias
+
+`EastPools.KwoloksWisdom.KwolokFound`
+
+##### Quest Objective
+
+Find Kwolok and report back.
+
+##### Prerequisites
+
+- Find Kwolok in the Luma Pools seed room: `Pools.SeedRoom.KwolokMet` / `lumaPoolsStateGroup.talkedToKwolok == 1`
+- Talk to the moki at Luma Pools entrance
+
+##### Notes
+
+The dialog for this step grants `Pools.KwoloksWisdom.Amulet` / `questUberStateGroup.kwoloksWisdomItemCollected` if the player does not already have it. 
+
+#### `🠖 3` {#kwoloks-wisdom-step-3}
+
+##### Alias
+
+`EastPools.KwoloksWisdom.AltarRequested`
+
+##### Quest Objective
+
+Give the Amulet to Kwolok.
+
+##### Prerequisites
+
+- Complete Lost in Paradise quest: `Pools.LostParadise.Completed` / `questUberStateGroup.lagoonWispQuestUberState == 3`
+- Talk to the moki at Luma Pools entrance
+
+##### Notes
+
+The dialog for this step grants `Pools.KwoloksWisdom.Amulet` / `questUberStateGroup.kwoloksWisdomItemCollected` if the player does not already have it.
+
+Completing this step spawns the quest moki inside the Glades hut next to Motay, and spawns the altar in Kwolok's Hollow.
+
+#### `🠖 4` {#kwoloks-wisdom-step-4}
+
+##### Alias
+
+`Hollow.KwoloksWisdom.Reward`
+
+##### Quest Objective
+
+Take the amulet to Kwolok's Altar
+
+##### Prerequisites
+
+- Complete Lost in Paradise quest: `Pools.LostParadise.Completed` / `questUberStateGroup.lagoonWispQuestUberState == 3`
+- Previous step: `EastPools.KwoloksWisdom.AltarRequested` / `questUberStateGroup.kwoloksWisdomQuest == 3`
+- Interact with the altar in Kwolok's Hollow
+
+##### Notes
+
+Completing this step despawns the quest moki from Luma Pools.
+
 ## A Diamond in the Rough
 
 - Vanilla name: `questUberStateGroup.desertCogQuest`

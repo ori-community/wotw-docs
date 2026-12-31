@@ -527,6 +527,57 @@ As part of the completion dialogue, the father Moki also leaves towards the Sile
 
 ## The Tree Keeper
 
+- Vanilla name: `questUberStateGroup.treeKeeperQuest`
+- Identifier: `14019|59708`
+
+### Steps {#the-tree-keeper-steps}
+
+#### `🠖 1` {#the-tree-keeper-step-1}
+
+##### Alias
+
+`Woods.TreeKeeper.Branch`
+
+##### Prerequisites
+
+- Talk to the Kii at Silent Woods entrance
+
+#### `🠖 2` {#the-tree-keeper-step-2}
+
+##### Alias
+
+`Glades.TreeKeeper.BranchRejected`
+
+##### Quest Objective
+
+Find someone who knows a lot about plants.
+
+##### Prerequisites
+
+- Previous step: `Woods.TreeKeeper.Branch` / `questUberStateGroup.treeKeeperQuest == 1`
+- Talk to Tuley in Glades
+
+#### `🠖 3` {#the-tree-keeper-step-3}
+
+##### Alias
+
+`Woods.TreeKeeper.Completed`
+
+##### Quest Objective
+
+Bring the Tree Keeper the bad news.
+
+##### Prerequisites
+
+- Previous step: `Glades.TreeKeeper.BranchRejected` / `questUberStateGroup.treeKeeperQuest == 2`
+- Talk to the Kii at Silent Woods entrance
+
+##### Notes
+
+Completing the quest sets `Woods.Seed` / `questUberStateGroup.gardenerSeedTreeCollected`.
+
+Completing the quest also sets `hubUberstateGroup.gardenerProjectTree = 1`, which controls Tuley's shop slot in vanilla. 0 = Locked, 1 = Available, 2 = Bought.
+
 ## Kwolok's Wisdom
 
 ## A Diamond in the Rough

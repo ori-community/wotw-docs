@@ -702,6 +702,169 @@ Take the eerie gem to a specialist.
 
 ## Hand To Hand
 
+- Vanilla name: `questUberStateGroup.tradeSequenceQuest`
+- Identifier: `14019|26318`
+
+#### `🠖 1` {#hand-to-hand-step-1}
+
+##### Alias
+
+`Hollow.HandToHand.Map`
+
+##### Quest Objective
+
+Find a wanderer with an interest in maps.
+
+#### `🠖 2` {#hand-to-hand-step-2}
+
+##### Alias
+
+`Glades.HandToHand.Pouch`
+
+##### Quest Objective
+
+Find an aspiring adventurer who might need a small bag.
+
+##### Prerequisites
+
+- Previous step: `Hollow.HandToHand.Map` / `questUberStateGroup.tradeSequenceQuest == 1`
+- Talk to Tokk
+
+#### `🠖 3` {#hand-to-hand-step-3}
+
+##### Alias
+
+`Wellspring.HandToHand.Herbs`
+
+##### Quest Objective
+
+Find someone who might have a use for herbs.
+
+##### Prerequisites
+
+- Previous step: `Glades.HandToHand.Pouch` / `questUberStateGroup.tradeSequenceQuest == 2`
+- Talk to the moki inside Wellspring's 3rd door
+
+#### `🠖 4` {#hand-to-hand-step-4}
+
+##### Alias
+
+`Reach.HandToHand.Soup`
+
+##### Quest Objective
+
+Find someone in need of a warm meal.
+
+##### Prerequisites
+
+- Previous step: `Wellspring.HandToHand.Herbs` / `questUberStateGroup.tradeSequenceQuest == 3`
+- Talk to Veral in Glades, next to the soup pot
+
+#### `🠖 5` {#hand-to-hand-step-5}
+
+##### Alias
+
+`Reach.HandToHand.Hat`
+
+##### Quest Objective
+
+Find someone who wants a hat.
+
+##### Prerequisites
+
+- Previous step: `Reach.HandToHand.Soup` / `questUberStateGroup.tradeSequenceQuest == 4`
+- Talk to the moki in Baur's Reach, next to the bonfire
+
+#### `🠖 6` {#hand-to-hand-step-6}
+
+##### Alias
+
+`Glades.HandToHand.Lantern`
+
+##### Quest Objective
+
+Find someone in need of light.
+
+##### Prerequisites
+
+- Previous step: `Reach.HandToHand.Hat` / `questUberStateGroup.tradeSequenceQuest == 5`
+- Talk to the moki left of Twillen in Glades
+
+#### `🠖 7` {#hand-to-hand-step-7}
+
+##### Alias
+
+`Depths.HandToHand.Silk`
+
+##### Quest Objective
+
+Find someone who needs silk.
+
+##### Prerequisites
+
+- Previous step: `Glades.HandToHand.Lantern` / `questUberStateGroup.tradeSequenceQuest == 6`
+- Talk to the moki in Mouldwood Depths
+
+#### `🠖 8` {#hand-to-hand-step-8}
+
+##### Alias
+
+`Pools.HandToHand.Spyglass`
+
+##### Quest Objective
+
+Find someone who needs a spyglass.
+
+##### Prerequisites
+
+- Previous step: `Depths.HandToHand.Silk` / `questUberStateGroup.tradeSequenceQuest == 7`
+- Talk to the fishing moki above the Luma Pools teleporter
+
+#### `🠖 9` {#hand-to-hand-step-9}
+
+##### Alias
+
+`Glades.HandToHand.Canteen`
+
+##### Quest Objective
+
+Find someone in need of drinking water.
+
+##### Prerequisites
+
+- Previous step: `Pools.HandToHand.Spyglass` / `questUberStateGroup.tradeSequenceQuest == 8`
+- Talk to Motay
+
+#### `🠖 10` {#hand-to-hand-step-10}
+
+##### Alias
+
+`Wastes.HandToHand.Mapstone`
+
+##### Quest Objective
+
+Find an aspiring adventurer who might need a small bag.
+
+##### Prerequisites
+
+- Previous step: `Glades.HandToHand.Canteen` / `questUberStateGroup.tradeSequenceQuest == 9`
+- Talk to the thirsty Gorlek Miner in Windswept Wastes
+
+#### `🠖 11` {#hand-to-hand-step-11}
+
+##### Alias
+
+`Ruins.HandToHand.Completed`
+
+##### Quest Objective
+
+Find the ancient Map Stone.
+
+##### Prerequisites
+
+- Previous step: `Wastes.HandToHand.Mapstone` / `questUberStateGroup.tradeSequenceQuest == 10`
+- Turn in the mapstone at the altar inside Windtorn Ruins
+
 ## Rebuilding the Glades
 
 ## Regrowing the Glades

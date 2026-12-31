@@ -867,4 +867,43 @@ Find the ancient Map Stone.
 
 ## Rebuilding the Glades
 
+- Vanilla name: `questUberStateGroup.rebuildGladesQuest`
+- Identifier: `14019|44578`
+
+### Steps {#rebuilding-the-glades-steps}
+
+#### `🠖 1` {#rebuilding-the-glades-step-1}
+
+##### Notes
+
+In vanilla this step can be reached by purchasing anything in Grom's shop, regardless of its contents.
+
+The vanilla implementation checks that **any** of the Grom shop slots has been purchased `hubUberstateGroup.builderProject* == 3`.
+
+#### `🠖 2` {#rebuilding-the-glades-step-2}
+
+##### Alias
+
+`Glades.RebuildGlades.Completed`
+
+##### Quest Objective
+
+Help Grom rebuild the Wellspring Glades.
+
+##### Prerequisites
+
+- Build the project `Glades.Buildings.RepairTheSpiritWell` / `gladesProjects.repairTheSpiritWell == 1`
+- Build the project `Glades.Buildings.DwellingRepairs` / `gladesProjects.dwellingRepairs == 1`
+- Build the project `Glades.Buildings.ClearTheCaveEntrance` / `gladesProjects.clearTheCaveEntrance == 1`
+- Build the project `Glades.Buildings.ThornySituation` / `gladesProjects.thornySituation == 1`
+- Build the project `Glades.Buildings.OnwardsAndUpwards` / `gladesProjects.onwardsAndUpwards == 1`
+- Build the project `Glades.Buildings.RoofsOverHeads` / `gladesProjects.roofsOverHeads == 1`
+- Build the project `Glades.Buildings.TheGorlekTouch` / `gladesProjects.theGorlekTouch == 1`
+
+##### Notes
+
+In vanilla this step can be reached by purchasing everything in Grom's shop, regardless of its contents. Rando checks that the projects have been built instead, and ignores the shop state.
+
+The vanilla implementation checks that **all** of the Grom shop slots are purchased `hubUberstateGroup.builderProject* == 3`.
+
 ## Regrowing the Glades
